@@ -1,0 +1,61 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * { box-sizing: border-box; }
+
+  body {
+    font-family: 'Inter', system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ── Dark theme (default) ── */
+  :root, .dark {
+    --bg-base: #09090b;
+    --bg-surface: #18181b;
+    --bg-raised: #27272a;
+    --bg-hover: #3f3f46;
+    --border: #27272a;
+    --border-subtle: #1f1f23;
+    --text-primary: #fafafa;
+    --text-secondary: #a1a1aa;
+    --text-muted: #52525b;
+    --sidebar-bg: #111113;
+  }
+
+  /* ── Light theme ── */
+  .light {
+    --bg-base: #f4f4f5;
+    --bg-surface: #ffffff;
+    --bg-raised: #f1f5f9;
+    --bg-hover: #e2e8f0;
+    --border: #e4e4e7;
+    --border-subtle: #f0f0f0;
+    --text-primary: #18181b;
+    --text-secondary: #52525b;
+    --text-muted: #a1a1aa;
+    --sidebar-bg: #18181b;
+  }
+
+  body {
+    background-color: var(--bg-base);
+    color: var(--text-primary);
+  }
+
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 9999px; }
+  ::-webkit-scrollbar-thumb:hover { background: var(--bg-hover); }
+  input[type="datetime-local"]::-webkit-calendar-picker-indicator { filter: invert(0.6); cursor: pointer; }
+}
+
+/* Light-mode surface overrides for the main content area */
+.light .tm-surface {
+  background-color: var(--bg-surface);
+  border-color: var(--border);
+  color: var(--text-primary);
+}
+.light .tm-raised {
+  background-color: var(--bg-raised);
+}
